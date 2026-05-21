@@ -1,9 +1,11 @@
+import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/iuran_model.dart';
 import '../../core/constants/supabase_constants.dart';
 
 class IuranService {
   final _supabase = Supabase.instance.client;
+  static const _bucketBukti = 'bukti-pembayaran';
 
   Future<List<IuranModel>> getAll({int? bulan, int? tahun}) async {
     var query = _supabase
@@ -76,9 +78,48 @@ class IuranService {
     await _supabase.from('iuran').insert(rows);
   }
 
+  Future<String?> _uploadBuktiPembayaran({
+    required File file,
+    required String penghuniId,
+  }) async {
+    final ext = file.path.split('.').last.toLowerCase();
+    final fileName =
+        '${DateTime.now().millisecondsSinceEpoch}_$penghuniId.$ext';
+ 
+    await _supabase.storage.from(_bucketBukti).upload(
+          fileName,
+          file,
+          fileOptions: FileOptions(
+            contentType: _mimeFromExt(ext),
+            upsert: false,
+          ),
+        );
+ 
+    final publicUrl = _supabase.storage
+        .from(_bucketBukti)
+        .getPublicUrl(fileName);
+ 
+    return publicUrl;
+  }
+ 
+  String _mimeFromExt(String ext) {
+    switch (ext) {
+      case 'jpg':
+      case 'jpeg':
+        return 'image/jpeg';
+      case 'png':
+        return 'image/png';
+      case 'webp':
+        return 'image/webp';
+      default:
+        return 'image/jpeg';
+    }
+  }
+
   Future<String?> tandaiLunasDanCatatPemasukan(
     IuranModel item, {
     String? keterangan,
+    File? fileBukti,
   }) async {
     final userId = _supabase.auth.currentUser?.id;
     final now = DateTime.now().toIso8601String();
@@ -102,6 +143,15 @@ class IuranService {
         .single();
 
     final keuanganId = keuanganRes['id'] as String?;
+
+    String? buktiUrl;
+    if (fileBukti != null) {
+      buktiUrl = await _uploadBuktiPembayaran(
+        file: fileBukti,
+        penghuniId: item.penghuniId,
+      );
+    }
+
     await _supabase
         .from('iuran')
         .update({
@@ -109,6 +159,7 @@ class IuranService {
           'tanggal_bayar': now,
           'keuangan_id': keuanganId,
           'keterangan_admin': keterangan,
+          'bukti_pembayaran': buktiUrl, 
         })
         .eq('id', item.id);
 

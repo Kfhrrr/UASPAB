@@ -1,3 +1,4 @@
+import 'dart:io'; 
 import 'package:flutter/material.dart';
 import '../../data/models/iuran_model.dart';
 import '../../data/services/iuran_service.dart';
@@ -93,11 +94,19 @@ class IuranProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> tandaiLunas(IuranModel item, {String? keterangan}) async {
+  Future<bool> tandaiLunas(
+    IuranModel item, {
+    String? keterangan,
+    File? fileBukti, 
+  }) async {
     if (item.status == 'lunas') return false;
 
     try {
-      await _service.tandaiLunasDanCatatPemasukan(item, keterangan: keterangan);
+      await _service.tandaiLunasDanCatatPemasukan(
+        item,
+        keterangan: keterangan,
+        fileBukti: fileBukti, 
+      );
 
       _iuran = await _service.getAll(
         bulan: _selectedBulan,

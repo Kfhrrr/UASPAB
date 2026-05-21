@@ -11,6 +11,7 @@ class IuranModel {
   final String? keteranganAdmin;
   final String? keuanganId;
   final DateTime createdAt;
+  final String? buktiPembayaran; 
 
   IuranModel({
     required this.id,
@@ -25,6 +26,7 @@ class IuranModel {
     this.keteranganAdmin,
     this.keuanganId,
     required this.createdAt,
+    this.buktiPembayaran, 
   });
 
   factory IuranModel.fromJson(Map<String, dynamic> json) {
@@ -45,6 +47,7 @@ class IuranModel {
       createdAt: DateTime.parse(
         json['created_at'] ?? DateTime.now().toIso8601String(),
       ),
+      buktiPembayaran: json['bukti_pembayaran'], 
     );
   }
 
@@ -60,6 +63,7 @@ class IuranModel {
       'tanggal_bayar': tanggalBayar?.toIso8601String(),
       'keterangan_admin': keteranganAdmin,
       'keuangan_id': keuanganId,
+      'bukti_pembayaran': buktiPembayaran, 
     };
   }
 
