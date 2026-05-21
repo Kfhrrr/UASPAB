@@ -1,5 +1,4 @@
 class AppValidator {
-  /// 🔹 Required + trim
   static String? requiredText(String? v) {
     if (v == null || v.trim().isEmpty) {
       return 'Wajib diisi';
@@ -7,7 +6,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔹 Hanya huruf & spasi (untuk nama)
   static String? name(String? v) {
     if (v == null || v.trim().isEmpty) return 'Wajib diisi';
 
@@ -19,7 +17,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔹 Email
   static String? email(String? v) {
     if (v == null || v.trim().isEmpty) return 'Wajib diisi';
 
@@ -31,14 +28,12 @@ class AppValidator {
     return null;
   }
 
-  /// 🔹 Password
   static String? password(String? v) {
     if (v == null || v.isEmpty) return 'Wajib diisi';
     if (v.length < 6) return 'Minimal 6 karakter';
     return null;
   }
 
-  /// 🔹 Angka (support 1.000)
   static String? number(String? v) {
     if (v == null || v.trim().isEmpty) return 'Wajib diisi';
 
@@ -49,7 +44,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔹 NIK (16 digit)
   static String? nik(String? v) {
     if (v == null || v.trim().isEmpty) return 'Wajib diisi';
 
@@ -60,7 +54,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔹 Nomor HP
   static String? phone(String? v) {
     if (v == null || v.trim().isEmpty) return 'Wajib diisi';
 
@@ -70,7 +63,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔥 BLOCK EMOJI & KARAKTER ANEH
   static String? noEmoji(String? v) {
     if (v == null || v.isEmpty) return null;
 
@@ -89,7 +81,6 @@ class AppValidator {
     return null;
   }
 
-  /// 🔥 COMBINE VALIDATOR
   static String? combine(
     List<String? Function(String?)> validators,
     String? v,
@@ -98,6 +89,18 @@ class AppValidator {
       final result = validator(v);
       if (result != null) return result;
     }
+    return null;
+  }
+
+  static String? noSpecialCharacters(String? value) {
+    if (value == null || value.isEmpty) return null;
+
+    final regex = RegExp(r'^[a-zA-Z0-9\s.,]+$');
+
+    if (!regex.hasMatch(value)) {
+      return 'Tidak boleh mengandung simbol aneh';
+    }
+
     return null;
   }
 }

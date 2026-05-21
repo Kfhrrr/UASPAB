@@ -1,7 +1,7 @@
 class KeuanganModel {
   final String id;
-  final String jenis; // 'pemasukan' atau 'pengeluaran'
-  final String kategori; // 'iuran', 'pengeluaran_umum', dll
+  final String jenis;
+  final String kategori;
   final String keterangan;
   final int jumlah;
   final String? penghuniId;

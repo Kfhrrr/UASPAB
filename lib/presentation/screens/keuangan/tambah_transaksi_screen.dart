@@ -20,7 +20,7 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
   final _formKey = GlobalKey<FormState>();
   final _keteranganCtrl = TextEditingController();
   final _jumlahCtrl = TextEditingController();
-  final _sumberCtrl = TextEditingController(); // Ganti dari dropdown penghuni
+  final _sumberCtrl = TextEditingController();
 
   String _jenis = 'pemasukan';
   String? _selectedKategori;
@@ -112,7 +112,6 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Jenis toggle
               const Text(
                 'JENIS TRANSAKSI',
                 style: TextStyle(
@@ -224,7 +223,6 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Kategori
               const Text(
                 'KATEGORI',
                 style: TextStyle(
@@ -267,6 +265,7 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
                 validator: (v) => AppValidator.combine([
                   AppValidator.requiredText,
                   AppValidator.noEmoji,
+                  AppValidator.noSpecialCharacters,
                 ], v),
               ),
               const SizedBox(height: 16),
@@ -277,7 +276,12 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
                 hint: '150000',
                 prefixIcon: Icons.attach_money_rounded,
                 keyboardType: TextInputType.number,
-                validator: AppValidator.number,
+                validator: (v) => AppValidator.combine([
+                  AppValidator.number,
+                  AppValidator.requiredText,
+                  AppValidator.noEmoji,
+                  AppValidator.noSpecialCharacters,
+                ], v),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -340,7 +344,11 @@ class _TambahTransaksiScreenState extends State<TambahTransaksiScreen> {
                   style: TextStyle(fontSize: 11, color: AppColors.gray400),
                 ),
                 const SizedBox(height: 6),
-                TextField(
+                TextFormField(
+                  validator: (v) => AppValidator.combine([
+                    AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
+                  ], v),
                   controller: _sumberCtrl,
                   decoration: InputDecoration(
                     hintText: 'Kosongkan jika tidak ada sumber spesifik',

@@ -39,6 +39,16 @@ class KeuanganService {
   }
 
   Future<void> delete(String id) async {
+    await _supabase
+        .from('iuran')
+        .update({
+          'status': 'belum_bayar',
+          'keuangan_id': null,
+          'tanggal_bayar': null,
+        })
+        .eq('keuangan_id', id);
+
+    // 🔥 hapus transaksi keuangan
     await _supabase.from(SupabaseConstants.tableKeuangan).delete().eq('id', id);
   }
 

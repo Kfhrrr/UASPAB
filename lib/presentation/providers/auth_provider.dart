@@ -15,7 +15,6 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoggedIn => _currentUser != null;
   bool get isAdmin => _currentUser?.isAdmin ?? false;
 
-  /// Called on app start when a session already exists (e.g. after splash).
   Future<void> init() async {
     try {
       _currentUser = await _authService.getCurrentUser();

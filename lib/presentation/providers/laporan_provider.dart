@@ -66,7 +66,6 @@ class LaporanProvider extends ChangeNotifier {
   Future<bool> updateStatus(String id, String status, {String? catatan}) async {
     try {
       await _service.updateStatus(id, status, catatanAdmin: catatan);
-      // Reload data dulu sebelum notifyListeners, hindari rebuild di tengah proses
       _laporan = await _service.getAllLaporan(
         status: _filterStatus == 'semua' ? null : _filterStatus,
       );

@@ -50,7 +50,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
   }
 
   Future<void> _updateStatus(String status) async {
-    // Simpan context sebelum async gap agar tidak stale
     final ctx = context;
     final label = {
       'diproses': 'Diproses',
@@ -260,7 +259,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Status + Jenis
                         Row(
                           children: [
                             Container(
@@ -303,8 +301,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                           ],
                         ),
                         const SizedBox(height: 12),
-
-                        // Judul
                         Text(
                           _laporan!.judul,
                           style: const TextStyle(
@@ -326,7 +322,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                         const Divider(),
                         const SizedBox(height: 12),
 
-                        // Info penghuni
                         _InfoRow(
                           Icons.person_outline,
                           'Nama',
@@ -340,7 +335,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // Deskripsi
                         const Text(
                           'DESKRIPSI LAPORAN',
                           style: TextStyle(
@@ -369,7 +363,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                           ),
                         ),
 
-                        // Catatan Admin
                         if (_laporan!.catatanAdmin != null &&
                             _laporan!.catatanAdmin!.isNotEmpty) ...[
                           const SizedBox(height: 16),
@@ -414,8 +407,6 @@ class _DetailLaporanScreenState extends State<DetailLaporanScreen> {
                             ),
                           ),
                         ],
-
-                        // Admin actions
                         if (isAdmin &&
                             _laporan!.status != 'selesai' &&
                             _laporan!.status != 'ditolak') ...[

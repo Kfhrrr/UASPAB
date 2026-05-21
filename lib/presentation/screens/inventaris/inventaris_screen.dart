@@ -194,16 +194,16 @@ class _InventarisScreenState extends State<InventarisScreen> {
                   ),
                   child: TextField(
                     controller: _searchCtrl,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(
+                      color: Color.fromARGB(255, 0, 0, 0),
+                      fontSize: 13,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Cari nama barang...',
-                      hintStyle: TextStyle(
-                        color: Colors.white.withOpacity(0.65),
-                        fontSize: 13,
-                      ),
+                      hintStyle: TextStyle(color: Colors.black87, fontSize: 13),
                       prefixIcon: Icon(
                         Icons.search,
-                        color: Colors.white.withOpacity(0.7),
+                        color: AppColors.skyPrimary,
                         size: 20,
                       ),
                       border: InputBorder.none,

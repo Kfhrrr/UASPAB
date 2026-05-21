@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Sky Blue Palette
   static const Color skyPrimary = Color(0xFF0EA5E9);
   static const Color skyDark = Color(0xFF0284C7);
   static const Color skyDarker = Color(0xFF0369A1);
@@ -10,7 +9,6 @@ class AppColors {
   static const Color skyUltra = Color(0xFFF0F9FF);
   static const Color navy = Color(0xFF0C4A6E);
 
-  // Semantic
   static const Color success = Color(0xFF10B981);
   static const Color successLight = Color(0xFFD1FAE5);
   static const Color warning = Color(0xFFF59E0B);
@@ -20,7 +18,6 @@ class AppColors {
   static const Color purple = Color(0xFF8B5CF6);
   static const Color purpleLight = Color(0xFFEDE9FE);
 
-  // Neutral
   static const Color white = Color(0xFFFFFFFF);
   static const Color gray50 = Color(0xFFF8FAFC);
   static const Color gray100 = Color(0xFFF1F5F9);
@@ -30,7 +27,6 @@ class AppColors {
   static const Color gray600 = Color(0xFF475569);
   static const Color gray800 = Color(0xFF1E293B);
 
-  // Gradient
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

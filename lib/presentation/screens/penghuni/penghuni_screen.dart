@@ -109,13 +109,10 @@ class _PenghuniScreenState extends State<PenghuniScreen> {
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                     decoration: InputDecoration(
                       hintText: 'Cari nama atau NIM...',
-                      hintStyle: TextStyle(
-                        color: Colors.white.withOpacity(0.65),
-                        fontSize: 13,
-                      ),
+                      hintStyle: TextStyle(color: Colors.black87, fontSize: 13),
                       prefixIcon: Icon(
                         Icons.search,
-                        color: Colors.white.withOpacity(0.7),
+                        color: AppColors.skyPrimary,
                         size: 20,
                       ),
                       suffixIcon: _searchCtrl.text.isNotEmpty

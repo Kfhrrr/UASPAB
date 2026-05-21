@@ -3,14 +3,11 @@ import '../models/laporan_model.dart';
 
 class LaporanService {
   final _supabase = Supabase.instance.client;
-
-  // Ambil satu laporan by id (admin & penghuni pemilik)
   Future<LaporanModel?> getById(String id) async {
     final data = await _supabase.from('laporan').select().eq('id', id).single();
     return LaporanModel.fromJson(data);
   }
 
-  // Penghuni: ambil laporan milik sendiri
   Future<List<LaporanModel>> getMyLaporan(String penghuniId) async {
     final data = await _supabase
         .from('laporan')
@@ -20,7 +17,6 @@ class LaporanService {
     return data.map((e) => LaporanModel.fromJson(e)).toList();
   }
 
-  // Admin: ambil semua laporan
   Future<List<LaporanModel>> getAllLaporan({String? status}) async {
     var query = _supabase
         .from('laporan')
@@ -37,12 +33,10 @@ class LaporanService {
     return data.map((e) => LaporanModel.fromJson(e)).toList();
   }
 
-  // Penghuni: kirim laporan baru
   Future<void> create(LaporanModel laporan) async {
     await _supabase.from('laporan').insert(laporan.toJson());
   }
 
-  // Admin: update status laporan
   Future<void> updateStatus(
     String id,
     String status, {
@@ -58,13 +52,11 @@ class LaporanService {
         .eq('id', id);
   }
 
-  // Admin: hapus laporan
   Future<void> delete(String id) async {
     await _supabase.from('laporan').delete().eq('id', id);
   }
 
   Future<Map<String, int>> getSummary() async {
-    // Only called by admin, RLS allows full table access
     try {
       final data = await _supabase.from('laporan').select('status');
       final list = data.map((e) => e['status'] as String).toList();

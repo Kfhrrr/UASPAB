@@ -275,9 +275,9 @@ class _KeuanganScreenState extends State<KeuanganScreen> {
                     ),
                     confirmDismiss: isAdmin
                         ? (_) async {
-                            return await showDialog<bool>(
+                            final confirm = await showDialog<bool>(
                               context: context,
-                              builder: (_) => AlertDialog(
+                              builder: (dialogContext) => AlertDialog(
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
                                 ),
@@ -291,7 +291,7 @@ class _KeuanganScreenState extends State<KeuanganScreen> {
                                 actions: [
                                   TextButton(
                                     onPressed: () =>
-                                        Navigator.pop(context, false),
+                                        Navigator.pop(dialogContext, false),
                                     child: const Text('Batal'),
                                   ),
                                   ElevatedButton(
@@ -299,15 +299,32 @@ class _KeuanganScreenState extends State<KeuanganScreen> {
                                       backgroundColor: AppColors.danger,
                                     ),
                                     onPressed: () =>
-                                        Navigator.pop(context, true),
+                                        Navigator.pop(dialogContext, true),
                                     child: const Text('Hapus'),
                                   ),
                                 ],
                               ),
                             );
+
+                            if (confirm == true) {
+                              final ok = await provider.delete(item.id);
+
+                              if (ok && mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Transaksi berhasil dihapus'),
+                                    backgroundColor: AppColors.success,
+                                  ),
+                                );
+                              }
+
+                              return ok;
+                            }
+
+                            return false;
                           }
                         : null,
-                    onDismissed: (_) => provider.delete(item.id),
+                    onDismissed: (_) {},
                     child: Container(
                       margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                       padding: const EdgeInsets.all(14),

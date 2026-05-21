@@ -58,7 +58,13 @@ class KeuanganProvider extends ChangeNotifier {
   Future<bool> delete(String id) async {
     try {
       await _service.delete(id);
-      await loadAll();
+
+      _transaksi.removeWhere((e) => e.id == id);
+
+      _summary = await _service.getSummary();
+
+      notifyListeners();
+
       return true;
     } catch (e) {
       _error = e.toString();

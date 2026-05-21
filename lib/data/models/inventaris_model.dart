@@ -3,8 +3,8 @@ class InventarisModel {
   final String namaBarang;
   final String kategori;
   final int jumlah;
-  final String satuan; // kg, liter, pcs, unit, lusin, pack
-  final String kondisi; // 'baik', 'perlu_cek', 'rusak'
+  final String satuan;
+  final String kondisi;
   final String lokasi;
   final String? keterangan;
   final DateTime createdAt;
@@ -73,7 +73,7 @@ class InventarisModel {
     'Elektronik',
     'Kebersihan',
     'Dapur',
-    'Perabotan', // ganti Furnitur + Perlengkapan Mandi → Perabotan
+    'Perabotan',
     'Lainnya',
   ];
 

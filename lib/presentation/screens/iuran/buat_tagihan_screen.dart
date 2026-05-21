@@ -28,8 +28,9 @@ class _BuatTagihanScreenState extends State<BuatTagihanScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = context.read<IuranProvider>();
+      provider.setPeriod(_bulan, _tahun);
       context.read<PenghuniProvider>().loadAll();
-      context.read<IuranProvider>().loadAll();
     });
   }
 
@@ -49,9 +50,7 @@ class _BuatTagihanScreenState extends State<BuatTagihanScreen> {
       } else {
         _selectedIds.addAll(
           penghuni
-              .where(
-                (p) => !iuranProvider.isPenghuniDisabled(p.id),
-              ) // 🔥 FILTER
+              .where((p) => !iuranProvider.isPenghuniDisabled(p.id))
               .map((p) => p.id as String),
         );
         _selectAll = true;
@@ -193,7 +192,10 @@ class _BuatTagihanScreenState extends State<BuatTagihanScreen> {
                         child: Text(IuranModel.namaBulan[i + 1]),
                       ),
                     ),
-                    onChanged: (v) => setState(() => _bulan = v!),
+                    onChanged: (v) {
+                      setState(() => _bulan = v!);
+                      context.read<IuranProvider>().setPeriod(_bulan, _tahun);
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -215,7 +217,10 @@ class _BuatTagihanScreenState extends State<BuatTagihanScreen> {
                           (y) => DropdownMenuItem(value: y, child: Text('$y')),
                         )
                         .toList(),
-                    onChanged: (v) => setState(() => _tahun = v!),
+                    onChanged: (v) {
+                      setState(() => _tahun = v!);
+                      context.read<IuranProvider>().setPeriod(_bulan, _tahun);
+                    },
                   ),
                 ),
               ],

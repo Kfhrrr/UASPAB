@@ -36,7 +36,6 @@ class _LaporanScreenState extends State<LaporanScreen> {
   }
 }
 
-// ===================== ADMIN VIEW =====================
 class _AdminLaporanView extends StatelessWidget {
   const _AdminLaporanView();
 
@@ -113,7 +112,6 @@ class _AdminLaporanView extends StatelessWidget {
             ),
           ),
 
-          // Filter tabs
           SizedBox(
             height: 48,
             child: ListView(
@@ -194,7 +192,6 @@ class _AdminLaporanView extends StatelessWidget {
   }
 }
 
-// ===================== USER VIEW =====================
 class _UserLaporanView extends StatelessWidget {
   const _UserLaporanView();
 
@@ -341,7 +338,6 @@ class _UserLaporanView extends StatelessWidget {
   }
 }
 
-// ===================== SHARED WIDGETS =====================
 Widget _emptyState(String title, String sub) {
   return Center(
     child: Column(

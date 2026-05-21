@@ -27,7 +27,7 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
   String? _selectedKategori;
   String _selectedSatuan = 'unit';
   String _selectedKondisi = 'baik';
-
+  bool _isSubmitting = false;
   bool get _isEdit => widget.existing != null;
 
   @override
@@ -55,56 +55,66 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-    final provider = context.read<InventarisProvider>();
-    bool success;
+    if (_isSubmitting) return;
 
-    if (_isEdit) {
-      success = await provider.update(widget.existing!.id, {
-        'nama_barang': _namaCtrl.text.trim(),
-        'kategori': _selectedKategori,
-        'jumlah': int.tryParse(_jumlahCtrl.text) ?? 1,
-        'satuan': _selectedSatuan,
-        'kondisi': _selectedKondisi,
-        'lokasi': _lokasiCtrl.text.trim(),
-        'keterangan': _keteranganCtrl.text.trim(),
-      });
-    } else {
-      final item = InventarisModel(
-        id: const Uuid().v4(),
-        namaBarang: _namaCtrl.text.trim(),
-        kategori: _selectedKategori!,
-        jumlah: int.tryParse(_jumlahCtrl.text) ?? 1,
-        satuan: _selectedSatuan,
-        kondisi: _selectedKondisi,
-        lokasi: _lokasiCtrl.text.trim(),
-        keterangan: _keteranganCtrl.text.trim(),
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      );
-      success = await provider.create(item);
-    }
+    setState(() => _isSubmitting = true);
 
-    if (!mounted) return;
-    if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isEdit
-                ? 'Data berhasil diperbarui'
-                : 'Barang berhasil ditambahkan',
+    bool success = false;
+
+    try {
+      if (!_formKey.currentState!.validate()) return;
+
+      final provider = context.read<InventarisProvider>();
+
+      if (_isEdit) {
+        success = await provider.update(widget.existing!.id, {
+          'nama_barang': _namaCtrl.text.trim(),
+          'kategori': _selectedKategori,
+          'jumlah': int.tryParse(_jumlahCtrl.text) ?? 1,
+          'satuan': _selectedSatuan,
+          'kondisi': _selectedKondisi,
+          'lokasi': _lokasiCtrl.text.trim(),
+          'keterangan': _keteranganCtrl.text.trim(),
+        });
+      } else {
+        final item = InventarisModel(
+          id: const Uuid().v4(),
+          namaBarang: _namaCtrl.text.trim(),
+          kategori: _selectedKategori!,
+          jumlah: int.tryParse(_jumlahCtrl.text) ?? 1,
+          satuan: _selectedSatuan,
+          kondisi: _selectedKondisi,
+          lokasi: _lokasiCtrl.text.trim(),
+          keterangan: _keteranganCtrl.text.trim(),
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
+
+        success = await provider.create(item);
+      }
+
+      if (!mounted) return;
+
+      if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              _isEdit
+                  ? 'Data berhasil diperbarui'
+                  : 'Barang berhasil ditambahkan',
+            ),
+            backgroundColor: AppColors.success,
           ),
-          backgroundColor: AppColors.success,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-      );
+        );
 
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) context.pop();
-      });
+        Future.delayed(const Duration(milliseconds: 500), () {
+          if (mounted) context.pop();
+        });
+      }
+    } finally {
+      if (mounted && !success) {
+        setState(() => _isSubmitting = false);
+      }
     }
   }
 
@@ -128,7 +138,6 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Nama Barang
               CustomTextField(
                 controller: _namaCtrl,
                 label: 'Nama Barang',
@@ -137,11 +146,10 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
                 validator: (v) => AppValidator.combine([
                   AppValidator.requiredText,
                   AppValidator.noEmoji,
+                  AppValidator.noSpecialCharacters,
                 ], v),
               ),
               const SizedBox(height: 16),
-
-              // Kategori
               const Text(
                 'KATEGORI',
                 style: TextStyle(
@@ -176,7 +184,6 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Jumlah + Satuan
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -245,6 +252,7 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
                 validator: (v) => AppValidator.combine([
                   AppValidator.requiredText,
                   AppValidator.noEmoji,
+                  AppValidator.noSpecialCharacters,
                 ], v),
               ),
               const SizedBox(height: 16),
@@ -306,14 +314,16 @@ class _TambahInventarisScreenState extends State<TambahInventarisScreen> {
                 }).toList(),
               ),
               const SizedBox(height: 16),
-
-              // Keterangan
               CustomTextField(
                 controller: _keteranganCtrl,
                 label: 'Keterangan (Opsional)',
                 hint: 'Tambahkan catatan...',
                 prefixIcon: Icons.notes,
                 maxLines: 3,
+                validator: (v) => AppValidator.combine([
+                  AppValidator.noEmoji,
+                  AppValidator.noSpecialCharacters,
+                ], v),
               ),
               const SizedBox(height: 28),
 

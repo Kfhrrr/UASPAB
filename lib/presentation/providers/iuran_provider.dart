@@ -11,8 +11,6 @@ class IuranProvider extends ChangeNotifier {
   int _selectedBulan = DateTime.now().month;
   int _selectedTahun = DateTime.now().year;
   Map<String, dynamic> _summary = {};
-
-  // 🔥 TAMBAHAN
   Set<String> _penghuniSudahAda = {};
 
   List<IuranModel> get iuran => _iuran;
@@ -21,8 +19,6 @@ class IuranProvider extends ChangeNotifier {
   int get selectedBulan => _selectedBulan;
   int get selectedTahun => _selectedTahun;
   Map<String, dynamic> get summary => _summary;
-
-  // 🔥 TAMBAHAN
   Set<String> get penghuniSudahAda => _penghuniSudahAda;
 
   Future<void> loadAll() async {
@@ -31,11 +27,12 @@ class IuranProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _iuran = await _service.getAll();
+      _iuran = await _service.getAll(
+        bulan: _selectedBulan,
+        tahun: _selectedTahun,
+      );
 
       _summary = await _service.getSummaryBulan(_selectedBulan, _selectedTahun);
-
-      // 🔥 TAMBAHAN: ambil penghuni yang sudah punya iuran
       _penghuniSudahAda = _iuran.map((e) => e.penghuniId).toSet();
     } catch (e) {
       _error = e.toString();
@@ -82,8 +79,6 @@ class IuranProvider extends ChangeNotifier {
         jumlah: jumlah,
         penghuniList: penghuniList,
       );
-
-      // 🔥 FIX: sync periode
       _selectedBulan = bulan;
       _selectedTahun = tahun;
 
@@ -98,8 +93,9 @@ class IuranProvider extends ChangeNotifier {
     }
   }
 
-  /// Tandai lunas + catat pemasukan
   Future<bool> tandaiLunas(IuranModel item, {String? keterangan}) async {
+    if (item.status == 'lunas') return false;
+
     try {
       await _service.tandaiLunasDanCatatPemasukan(item, keterangan: keterangan);
 
@@ -109,8 +105,6 @@ class IuranProvider extends ChangeNotifier {
       );
 
       _summary = await _service.getSummaryBulan(_selectedBulan, _selectedTahun);
-
-      // 🔥 tetap sama
       _penghuniSudahAda = _iuran.map((e) => e.penghuniId).toSet();
 
       notifyListeners();
@@ -134,7 +128,6 @@ class IuranProvider extends ChangeNotifier {
     }
   }
 
-  // 🔥 TAMBAHAN (OPSIONAL HELPER BIAR UI MUDAH)
   bool isPenghuniDisabled(String penghuniId) {
     return _penghuniSudahAda.contains(penghuniId);
   }

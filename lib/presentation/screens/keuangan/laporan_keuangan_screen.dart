@@ -23,7 +23,7 @@ class _LaporanKeuanganScreenState extends State<LaporanKeuanganScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<KeuanganProvider>().loadAll();
       context.read<IuranProvider>().loadAll();
-      context.read<IuranProvider>().setPeriod(_bulan, _tahun); // ← TAMBAH INI
+      context.read<IuranProvider>().setPeriod(_bulan, _tahun);
     });
   }
 
@@ -38,24 +38,7 @@ class _LaporanKeuanganScreenState extends State<LaporanKeuanganScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<KeuanganProvider>();
     final iuranProvider = context.watch<IuranProvider>();
-    final semuaData = [
-      ...provider.transaksi,
-
-      ...iuranProvider.iuran
-          .where((i) => i.status == 'lunas')
-          .map(
-            (i) => KeuanganModel(
-              id: i.id,
-              jenis: 'pemasukan',
-              kategori: "Iuran",
-              keterangan: "Iuran",
-              jumlah: i.jumlah,
-              tanggal: DateTime(i.tahun, i.bulan), // ✅ FIX DI SINI
-              createdBy: 'system',
-              createdAt: DateTime.now(),
-            ),
-          ),
-    ];
+    final semuaData = [...provider.transaksi];
 
     final transaksi = semuaData.where((t) {
       return t.tanggal.month == _bulan && t.tanggal.year == _tahun;

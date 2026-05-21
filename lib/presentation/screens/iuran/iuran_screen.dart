@@ -78,7 +78,7 @@ class _IuranScreenState extends State<IuranScreen> {
       if (ok && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Iuran lunas & bukti tersimpan ✓'),
+            content: Text('Iuran lunas & bukti tersimpan'),
             backgroundColor: AppColors.success,
           ),
         );
@@ -656,9 +656,9 @@ class _SummaryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Flexible(
+    return IntrinsicWidth(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: color.withOpacity(0.2),
           borderRadius: BorderRadius.circular(20),
@@ -674,7 +674,6 @@ class _SummaryChip extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
               ),
-              overflow: TextOverflow.ellipsis,
             ),
             Text(
               label,

@@ -50,7 +50,7 @@ class InventarisService {
         .from(SupabaseConstants.tableInventaris)
         .delete()
         .eq('id', id)
-        .select(); // 🔥 INI WAJIB
+        .select();
 
     if (res.isEmpty) {
       throw Exception('Data tidak terhapus');

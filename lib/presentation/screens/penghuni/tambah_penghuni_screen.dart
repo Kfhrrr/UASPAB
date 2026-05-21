@@ -39,11 +39,10 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
         return {...k, 'jumlah_penghuni': k['users']?[0]?['count'] ?? 0};
       }).toList();
 
-      _selectedKamar = null; // 🔥 TAMBAH DI SINI
+      _selectedKamar = null;
     });
   }
 
-  // 🔥 TARUH DI SINI PERSIS
   Future<void> _showTambahKamarDialog() async {
     final namaCtrl = TextEditingController();
     final kapasitasCtrl = TextEditingController();
@@ -87,7 +86,7 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   'kapasitas': kapasitas,
                 });
 
-                Navigator.pop(context, true); // ✅ cukup satu ini
+                Navigator.pop(context, true);
               } catch (e) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Error: ${e.toString()}')),
@@ -162,14 +161,12 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
     final adminRefreshToken = adminSession.refreshToken;
 
     try {
-      // 1. Sign up new penghuni (auto logs in as new user)
       final res = await supabase.auth.signUp(
         email: _emailCtrl.text.trim(),
         password: _passwordCtrl.text,
       );
       if (res.user == null) throw Exception('Gagal membuat akun');
 
-      // 2. Insert profile row
       final kamar = _kamarList.firstWhere((k) => k['id'] == _selectedKamar);
 
       await supabase.from(SupabaseConstants.tableUsers).insert({
@@ -180,13 +177,12 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
         'nik': _nikCtrl.text.trim(),
         'asal_universitas': _univCtrl.text.trim(),
 
-        'kamar_id': _selectedKamar, // tetap
-        'nomor_kamar': kamar['nomor_kamar'], // 🔥 TAMBAH INI
+        'kamar_id': _selectedKamar,
+        'nomor_kamar': kamar['nomor_kamar'],
 
         'nomor_hp': _hpCtrl.text.trim(),
         'role': 'penghuni',
       });
-      // 3. Sign out new user, restore admin session
       await supabase.auth.signOut();
       await supabase.auth.setSession(adminRefreshToken!);
 
@@ -201,7 +197,6 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
       );
       context.pop();
     } catch (e) {
-      // Restore admin session on error
       try {
         await supabase.auth.setSession(adminRefreshToken!);
       } catch (_) {}
@@ -251,7 +246,6 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Form(
-            // ✅ PINDAH KE SINI
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -295,6 +289,7 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   validator: (v) => AppValidator.combine([
                     AppValidator.requiredText,
                     AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
                   ], v),
                 ),
                 const SizedBox(height: 14),
@@ -304,7 +299,10 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   hint: '2021XXXXXXXXXX',
                   prefixIcon: Icons.badge_outlined,
                   keyboardType: TextInputType.number,
-                  validator: AppValidator.number,
+                  validator: (v) => AppValidator.combine([
+                    AppValidator.number,
+                    AppValidator.noSpecialCharacters,
+                  ], v),
                 ),
                 const SizedBox(height: 14),
                 CustomTextField(
@@ -313,7 +311,11 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   hint: '16 digit nomor KTP',
                   prefixIcon: Icons.credit_card_outlined,
                   keyboardType: TextInputType.number,
-                  validator: AppValidator.nik,
+                  validator: (v) => AppValidator.combine([
+                    AppValidator.number,
+                    AppValidator.noSpecialCharacters,
+                    AppValidator.nik,
+                  ], v),
                 ),
                 const SizedBox(height: 14),
                 CustomTextField(
@@ -324,6 +326,7 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   validator: (v) => AppValidator.combine([
                     AppValidator.requiredText,
                     AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
                   ], v),
                 ),
                 const SizedBox(height: 14),
@@ -333,7 +336,11 @@ class _TambahPenghuniScreenState extends State<TambahPenghuniScreen> {
                   hint: '08xxxxxxxxxx',
                   prefixIcon: Icons.phone_outlined,
                   keyboardType: TextInputType.phone,
-                  validator: AppValidator.phone,
+                  validator: (v) => AppValidator.combine([
+                    AppValidator.phone,
+                    AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
+                  ], v),
                 ),
                 const SizedBox(height: 14),
                 const Text(

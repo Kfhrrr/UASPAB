@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../providers/auth_provider.dart';
+import '../../../core/utils/app_validator.dart';
 
-// FIX: StatefulWidget agar context selalu segar dan tidak stale
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
 
@@ -14,9 +14,7 @@ class ProfilScreen extends StatefulWidget {
 }
 
 class _ProfilScreenState extends State<ProfilScreen> {
-  // ── Edit Profil ──────────────────────────────────────────────────────────
   Future<void> _showEditDialog() async {
-    // Simpan outer context sebelum masuk ke builder
     final outerContext = context;
     final user = outerContext.read<AuthProvider>().currentUser;
 
@@ -31,7 +29,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      // FIX: pakai 'ctx' bukan 'context' agar tidak shadow outer context
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
@@ -71,14 +68,71 @@ class _ProfilScreenState extends State<ProfilScreen> {
               height: 50,
               child: ElevatedButton(
                 onPressed: () async {
-                  // FIX: gunakan outerContext bukan ctx
+                  final nama = namaCtrl.text.trim();
+                  final hp = hpCtrl.text.trim();
+                  final nik = nikCtrl.text.trim();
+                  final univ = univCtrl.text.trim();
+
+                  final namaError = AppValidator.combine([
+                    AppValidator.requiredText,
+                    AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
+                  ], nama);
+
+                  if (namaError != null) {
+                    ScaffoldMessenger.of(outerContext).showSnackBar(
+                      SnackBar(
+                        content: Text(namaError),
+                        backgroundColor: AppColors.danger,
+                      ),
+                    );
+                    return;
+                  }
+
+                  if (hp.isNotEmpty && !RegExp(r'^[0-9]+$').hasMatch(hp)) {
+                    ScaffoldMessenger.of(outerContext).showSnackBar(
+                      const SnackBar(
+                        content: Text('Nomor HP harus angka'),
+                        backgroundColor: AppColors.danger,
+                      ),
+                    );
+                    return;
+                  }
+
+                  if (nik.isNotEmpty && !RegExp(r'^[0-9]+$').hasMatch(nik)) {
+                    ScaffoldMessenger.of(outerContext).showSnackBar(
+                      const SnackBar(
+                        content: Text('NIK harus angka'),
+                        backgroundColor: AppColors.danger,
+                      ),
+                    );
+                    return;
+                  }
+
+                  final univError = AppValidator.combine([
+                    AppValidator.noEmoji,
+                    AppValidator.noSpecialCharacters,
+                  ], univ);
+
+                  if (univError != null) {
+                    ScaffoldMessenger.of(outerContext).showSnackBar(
+                      SnackBar(
+                        content: Text(univError),
+                        backgroundColor: AppColors.danger,
+                      ),
+                    );
+                    return;
+                  }
+
                   await outerContext.read<AuthProvider>().updateProfile({
-                    'nama_lengkap': namaCtrl.text.trim(),
-                    'nomor_hp': hpCtrl.text.trim(),
-                    'nik': nikCtrl.text.trim(),
-                    'asal_universitas': univCtrl.text.trim(),
+                    'nama_lengkap': nama,
+                    'nomor_hp': hp,
+                    'nik': nik,
+                    'asal_universitas': univ,
                   });
+
                   if (ctx.mounted) Navigator.pop(ctx);
+
                   if (outerContext.mounted) {
                     ScaffoldMessenger.of(outerContext).showSnackBar(
                       const SnackBar(
@@ -268,7 +322,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
   }
 
-  // ── Bantuan ──────────────────────────────────────────────────────────────
   void _showBantuanDialog() {
     showDialog(
       context: context,
@@ -342,20 +395,14 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
 
     if (confirm == true && mounted) {
-      // 🔥 FIX: signOut dulu
       await context.read<AuthProvider>().signOut();
-
-      // 🔥 FIX: pastikan widget masih hidup
       if (!mounted) return;
-
-      // 🔥 FIX: delay tipis pakai microtask (bukan Future.delayed)
       Future.microtask(() {
         if (mounted) context.go('/login');
       });
     }
   }
 
-  // ── Build ────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().currentUser;
@@ -364,7 +411,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
       backgroundColor: AppColors.gray50,
       body: CustomScrollView(
         slivers: [
-          // ── Header ─────────────────────────────────────────────────────
           SliverToBoxAdapter(
             child: Container(
               decoration: const BoxDecoration(
@@ -382,7 +428,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
               ),
               child: Column(
                 children: [
-                  // Avatar
                   Container(
                     width: 80,
                     height: 80,
@@ -443,7 +488,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
-                  // Stat cards
                   Row(
                     children: [
                       Expanded(
@@ -502,7 +546,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
             ),
           ),
 
-          // ── Menu Items ──────────────────────────────────────────────────
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(20),
@@ -599,8 +642,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
   }
 }
-
-// ── Reusable Widgets ─────────────────────────────────────────────────────────
 
 class _StatCard extends StatelessWidget {
   final String label, value;

@@ -43,7 +43,6 @@ class _SplashScreenState extends State<SplashScreen>
 
     final session = Supabase.instance.client.auth.currentSession;
     if (session != null) {
-      // Hydrate currentUser from existing session
       await context.read<AuthProvider>().init();
       if (!mounted) return;
       context.go('/');

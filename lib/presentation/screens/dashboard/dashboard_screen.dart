@@ -62,7 +62,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         onRefresh: _loadAll,
         child: CustomScrollView(
           slivers: [
-            // ── HEADER ────────────────────────────────────────────────────
             SliverToBoxAdapter(
               child: Container(
                 decoration: const BoxDecoration(
@@ -79,7 +78,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Top bar
                         Row(
                           children: [
                             Expanded(
@@ -105,7 +103,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 ],
                               ),
                             ),
-                            // Avatar + badge role
                             GestureDetector(
                               onTap: () => context.go('/profil'),
                               child: Stack(
@@ -157,7 +154,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                         const SizedBox(height: 20),
 
-                        // Kas / Info utama
                         if (isAdmin)
                           _KasCard(
                             saldo: keu.saldo,
@@ -176,7 +172,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
 
-            // ── ALERT BANNERS ──────────────────────────────────────────────
             if (isAdmin && (laporanMenunggu > 0 || inventarisRusak > 0))
               SliverToBoxAdapter(
                 child: Padding(
@@ -222,7 +217,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
 
-            // ── STATISTIK ADMIN ────────────────────────────────────────────
             if (isAdmin)
               SliverToBoxAdapter(
                 child: Padding(
@@ -277,7 +271,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
 
-            // ── MENU UTAMA ─────────────────────────────────────────────────
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -302,7 +295,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
 
-            // ── AKTIVITAS TERBARU ──────────────────────────────────────────
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -517,7 +509,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   );
 }
 
-// ── Kas Card ─────────────────────────────────────────────────────────────────
 class _KasCard extends StatelessWidget {
   final int saldo, pemasukan, pengeluaran;
   const _KasCard({
@@ -641,7 +632,6 @@ class _KasStat extends StatelessWidget {
   }
 }
 
-// ── User Info Card ────────────────────────────────────────────────────────────
 class _UserInfoCard extends StatelessWidget {
   final dynamic user;
   final int iuranBelum;
@@ -705,7 +695,6 @@ class _UserInfoCard extends StatelessWidget {
   }
 }
 
-// ── Alert Banner ──────────────────────────────────────────────────────────────
 class _AlertBanner extends StatelessWidget {
   final IconData icon;
   final String message;
@@ -751,7 +740,6 @@ class _AlertBanner extends StatelessWidget {
   }
 }
 
-// ── Stat Card ─────────────────────────────────────────────────────────────────
 class _StatCard extends StatelessWidget {
   final IconData icon;
   final String label, value, sub;
@@ -811,7 +799,6 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-// ── Menu Item ─────────────────────────────────────────────────────────────────
 class _MenuItem extends StatelessWidget {
   final String label;
   final IconData icon;
@@ -866,7 +853,6 @@ class _MenuItem extends StatelessWidget {
   }
 }
 
-// ── Transaksi Tile ────────────────────────────────────────────────────────────
 class _TransaksiTile extends StatelessWidget {
   final dynamic item;
   const _TransaksiTile({required this.item});
@@ -939,7 +925,6 @@ class _TransaksiTile extends StatelessWidget {
   }
 }
 
-// ── Laporan Tile ──────────────────────────────────────────────────────────────
 class _LaporanTile extends StatelessWidget {
   final dynamic item;
   final VoidCallback onTap;
@@ -1050,7 +1035,6 @@ class _LaporanTile extends StatelessWidget {
   }
 }
 
-// ── Section Title ─────────────────────────────────────────────────────────────
 class _SectionTitle extends StatelessWidget {
   final String text;
   const _SectionTitle(this.text);

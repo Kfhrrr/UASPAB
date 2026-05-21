@@ -73,7 +73,6 @@ class _BuatLaporanScreenState extends State<BuatLaporanScreen> {
     final ok = await context.read<LaporanProvider>().create(laporan);
     if (!mounted) return;
     if (ok) {
-      // Reload laporan user
       context.read<LaporanProvider>().loadMyLaporan(user.id);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -119,7 +118,6 @@ class _BuatLaporanScreenState extends State<BuatLaporanScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Info
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(

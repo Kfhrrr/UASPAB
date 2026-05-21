@@ -35,14 +35,12 @@ class IuranService {
     return data.map((e) => IuranModel.fromJson(e)).toList();
   }
 
-  /// ✅ FIX DI SINI
   Future<void> buatTagihanBulanan({
     required int bulan,
     required int tahun,
     required int jumlah,
     required List<Map<String, String>> penghuniList,
   }) async {
-    // 1. Ambil data iuran yang sudah ada di periode ini
     final existing = await _supabase
         .from('iuran')
         .select('penghuni_id')
@@ -51,19 +49,16 @@ class IuranService {
 
     final existingIds = existing.map((e) => e['penghuni_id']).toSet();
 
-    // 2. Filter penghuni yang BELUM punya tagihan
     final filtered = penghuniList.where((p) {
       return !existingIds.contains(p['id']);
     }).toList();
 
-    // ❗ Jika semua sudah ada → hentikan
     if (filtered.isEmpty) {
       throw Exception(
         'Semua penghuni sudah memiliki tagihan pada bulan $bulan tahun $tahun',
       );
     }
 
-    // 3. Mapping data
     final rows = filtered
         .map(
           (p) => {
@@ -78,7 +73,6 @@ class IuranService {
         )
         .toList();
 
-    // 4. Insert (TIDAK pakai upsert lagi)
     await _supabase.from('iuran').insert(rows);
   }
 
@@ -88,8 +82,9 @@ class IuranService {
   }) async {
     final userId = _supabase.auth.currentUser?.id;
     final now = DateTime.now().toIso8601String();
-
-    // 1. Insert ke keuangan
+    if (item.keuanganId != null) {
+      return item.keuanganId;
+    }
     final keuanganRes = await _supabase
         .from(SupabaseConstants.tableKeuangan)
         .insert({
@@ -107,8 +102,6 @@ class IuranService {
         .single();
 
     final keuanganId = keuanganRes['id'] as String?;
-
-    // 2. Update iuran
     await _supabase
         .from('iuran')
         .update({

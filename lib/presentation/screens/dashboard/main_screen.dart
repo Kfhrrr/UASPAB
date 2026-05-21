@@ -24,8 +24,6 @@ class MainScreen extends StatelessWidget {
     final isAdmin = context.watch<AuthProvider>().isAdmin;
     final currentIdx = _locationToIndex(location, isAdmin);
 
-    // Admin: 7 tab — gunakan icon tanpa label teks panjang
-    // User:  6 tab
     final List<_NavItem> adminNav = [
       _NavItem(Icons.home_outlined, Icons.home_rounded, 'Beranda', '/'),
       _NavItem(
@@ -101,7 +99,6 @@ class MainScreen extends StatelessWidget {
     ];
 
     final navItems = isAdmin ? adminNav : userNav;
-    // For admin with 7 tabs, hide labels to save space
     final showLabels = navItems.length <= 6;
 
     return Scaffold(

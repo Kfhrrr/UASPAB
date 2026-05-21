@@ -6,10 +6,10 @@ class IuranModel {
   final int bulan;
   final int tahun;
   final int jumlah;
-  final String status; // 'lunas', 'belum_bayar', 'terlambat'
+  final String status;
   final DateTime? tanggalBayar;
   final String? keteranganAdmin;
-  final String? keuanganId; // relasi ke tabel keuangan jika lunas
+  final String? keuanganId;
   final DateTime createdAt;
 
   IuranModel({

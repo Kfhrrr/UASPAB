@@ -58,7 +58,7 @@ class InventarisProvider extends ChangeNotifier {
     try {
       await _service.create(item);
 
-      _selectedKategori = 'Semua'; // 🔥 INI KUNCINYA
+      _selectedKategori = 'Semua';
       await loadAll();
 
       return true;

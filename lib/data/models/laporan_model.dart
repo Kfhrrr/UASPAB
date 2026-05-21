@@ -3,10 +3,10 @@ class LaporanModel {
   final String penghuniId;
   final String penghuniNama;
   final String nomorKamar;
-  final String jenis; // 'kerusakan', 'kebersihan', 'keamanan', 'lainnya'
+  final String jenis;
   final String judul;
   final String deskripsi;
-  final String status; // 'menunggu', 'diproses', 'selesai', 'ditolak'
+  final String status;
   final String? catatanAdmin;
   final DateTime createdAt;
   final DateTime? updatedAt;
